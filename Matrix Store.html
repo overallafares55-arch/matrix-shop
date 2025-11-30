@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Store | قائمة أسعار ببجي</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- For WhatsApp icon --><style>
+        /* Define the Noto Sans Arabic font and general styles */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+        
+        :root {
+            --primary-color: #e879f9; /* fuchsia-400 */
+            --secondary-color: #22d3ee; /* cyan-400 */
+            --ramadan-color: #fcd34d; /* amber-300 */
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #030712; /* Deep Slate */
+        }
+
+        /* Custom planet animation/decoration */
+        .planet-glow {
+            box-shadow: 0 0 50px rgba(232, 121, 249, 0.8), 0 0 100px rgba(34, 211, 238, 0.5);
+            animation: pulse-glow 5s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* Custom text styling for prices (Outline & Thickness) */
+        .price-text-outline {
+            color: #fff;
+            text-shadow: 
+                -1px -1px 0 var(--primary-color),  
+                1px -1px 0 var(--primary-color),
+                -1px 1px 0 var(--primary-color),
+                1px 1px 0 var(--primary-color),
+                0 0 10px rgba(232, 121, 249, 0.7); /* Neon glow */
+            font-weight: 800; /* Extra thick */
+        }
+
+        .ramadan-decoration {
+            color: var(--ramadan-color);
+            text-shadow: 0 0 8px rgba(252, 211, 77, 0.6);
+            animation: shimmer 1.5s infinite alternate;
+        }
+
+        @keyframes shimmer {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+
+        /* Intro Splash Screen Styles */
+        #intro-splash {
+            z-index: 9999;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .intro-text {
+            font-size: 3rem;
+            font-weight: 900;
+            color: transparent;
+            /* Text stroke to make it look outlined/digital */
+            -webkit-text-stroke: 2px var(--primary-color);
+            text-stroke: 2px var(--primary-color);
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.95; }
+            100% { opacity: 1; }
+        }
+
+        /* Glowing Border for Admin Contact Section */
+        .glowing-border {
+            position: relative;
+            background: rgba(30, 41, 59, 0.7); /* Deep blue-gray */
+            border-radius: 1rem; /* Rounded corners */
+            overflow: hidden; /* Important for inner glow */
+        }
+
+        .glowing-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+            background-size: 400% 400%;
+            z-index: -1;
+            animation: gradient-glow 10s ease infinite;
+            border-radius: 1rem; /* Match parent */
+        }
+
+        @keyframes gradient-glow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- 1. Intro Splash Screen --><div id="intro-splash" class="fixed inset-0 w-full h-full">
+        <h1 class="intro-text text-center" id="intro-h1">
+            WELCOME TO MATRIX STORE
+        </h1>
+    </div>
+
+    <!-- 2. Galaxy Canvas Background --><canvas id="galaxy-canvas" class="fixed inset-0 w-full h-full z-0"></canvas>
+    
+    <!-- 3. Static Planet Decorations (CSS) --><!-- Large Purple Planet Top Right --><div class="planet-glow absolute top-[-50px] left-[-50px] w-48 h-48 bg-fuchsia-800 rounded-full opacity-60 z-10"></div>
+    <!-- Small Cyan Planet Bottom Left --><div class="planet-glow absolute bottom-[-50px] right-[-50px] w-24 h-24 bg-cyan-700 rounded-full opacity-50 z-10"></div>
+    
+    <!-- 4. Main Content Area --><main id="main-content" class="relative z-20 pt-16 pb-16 opacity-0 transition-opacity duration-1000">
+        <div class="max-w-4xl mx-auto p-6 bg-gray-900/90 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-fuchsia-600/50">
+
+            <!-- Store Header --><header class="text-center mb-6 border-b pb-4 border-fuchsia-700/50">
+                <h1 class="text-5xl font-extrabold text-fuchsia-400 mb-2">
+                    MATRIX STORE
+                </h1>
+                <p class="text-xl text-cyan-300 font-semibold">
+                    قائمة أسعار UC - ببجي موبايل (PUBG Mobile)
+                </p>
+                <div class="mt-4 text-3xl ramadan-decoration">
+                    ⭐ رمضان كريم ⭐
+                </div>
+            </header>
+
+            <!-- 5. ADMIN CONTACT SECTION (IMPROVED) --><section class="mb-10 p-5 glowing-border"> <!-- Changed background and added glowing-border class --><p class="text-base text-neutral-300 text-center mb-4">
+                    للحصول على أفضل الأسعار وخدمة فورية، تواصل مع فريق الدعم لدينا:
+                </p>
+                <h2 class="text-2xl font-bold text-center text-white mb-5 flex items-center justify-center">
+                    <i class="fab fa-whatsapp text-green-500 text-3xl ml-3"></i>
+                    تواصل معنا عبر الواتساب
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    
+                    <!-- Fares --><a href="https://wa.me/201275925247" target="_blank" class="block p-4 bg-gray-800/80 hover:bg-green-700 hover:scale-105 transition duration-300 rounded-xl shadow-lg text-white group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/0 via-green-500/20 to-green-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+                        <span class="font-bold text-xl block relative z-10">Fares</span>
+                        <span class="text-sm text-neutral-300 block relative z-10">01275925247</span>
+                    </a>
+
+                    <!-- Zoro --><a href="https://wa.me/201095424312" target="_blank" class="block p-4 bg-gray-800/80 hover:bg-green-700 hover:scale-105 transition duration-300 rounded-xl shadow-lg text-white group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/0 via-green-500/20 to-green-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+                        <span class="font-bold text-xl block relative z-10">Zoro</span>
+                        <span class="text-sm text-neutral-300 block relative z-10">01095424312</span>
+                    </a>
+                    
+                    <!-- Ahmed --><a href="https://wa.me/201064315625" target="_blank" class="block p-4 bg-gray-800/80 hover:bg-green-700 hover:scale-105 transition duration-300 rounded-xl shadow-lg text-white group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/0 via-green-500/20 to-green-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+                        <span class="font-bold text-xl block relative z-10">Ahmed</span>
+                        <span class="text-sm text-neutral-300 block relative z-10">01064315625</span>
+                    </a>
+                </div>
+                <p class="text-xs text-center text-neutral-400 mt-4">
+                    <span class="text-green-400">✅</span> اضغط على اسم أي مسؤول لفتح المحادثة مباشرة.
+                </p>
+            </section>
+            <!-- END ADMIN CONTACT SECTION --><div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+                <!-- Section 1: QR LOGIN Prices - NOW USING 💸 --><section class="p-6 rounded-xl bg-gray-800/70 border-2 border-cyan-500/50 shadow-lg">
+                    <h2 class="text-3xl font-bold mb-6 text-cyan-300 border-b pb-3 border-cyan-600 flex items-center justify-between">
+                        الشحن عبر QR LOGIN <span class="text-xl text-neutral-400"> (العملة: 💸)</span>
+                    </h2>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">325 UC</span>
+                            <span class="price-text-outline text-2xl">205 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">660 UC</span>
+                            <span class="price-text-outline text-2xl">410 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">1800 UC</span>
+                            <span class="price-text-outline text-2xl">1010 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">3850 UC</span>
+                            <span class="price-text-outline text-2xl">2020 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">8100 UC</span>
+                            <span class="price-text-outline text-2xl">4050 💸</span>
+                        </li>
+                    </ul>
+
+                    <h3 class="text-2xl font-bold mt-8 mb-4 text-cyan-400 border-b pb-2 border-cyan-600">
+                        ☄ الإزدهارات والميزات الإضافية (الأسعار بالـ 💸)
+                    </h3>
+                    <ul class="space-y-2">
+                         <li class="flex justify-between items-center text-lg p-2 rounded-md">
+                            <span class="text-neutral-300">ازدهار أول</span>
+                            <span class="price-text-outline text-xl">55 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-lg p-2 rounded-md">
+                            <span class="text-neutral-300">ازدهار ثاني</span>
+                            <span class="price-text-outline text-xl">140 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-lg p-2 rounded-md">
+                            <span class="text-neutral-300">ازدهار ثالث</span>
+                            <span class="price-text-outline text-xl">235 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-lg p-2 rounded-md">
+                            <span class="text-neutral-300">الجوهرة</span>
+                            <span class="price-text-outline text-xl">140 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-lg p-2 rounded-md">
+                            <span class="text-neutral-300">برايم بلس 🤍</span>
+                            <span class="price-text-outline text-xl">435 💸</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 2: ID Prices --><section class="p-6 rounded-xl bg-gray-800/70 border-2 border-fuchsia-500/50 shadow-lg">
+                    <h2 class="text-3xl font-bold mb-6 text-fuchsia-300 border-b pb-3 border-fuchsia-600 flex items-center justify-between">
+                        الشحن عن طريق ID <span class="text-xl text-neutral-400"> (العملة: 💸)</span>
+                    </h2>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">10 UC</span>
+                            <span class="price-text-outline text-2xl">13 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">60 UC</span>
+                            <span class="price-text-outline text-2xl">48 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">325 UC</span>
+                            <span class="price-text-outline text-2xl">220 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">660 UC</span>
+                            <span class="price-text-outline text-2xl">435 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">1800 UC</span>
+                            <span class="price-text-outline text-2xl">1150 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">3850 UC</span>
+                            <span class="price-text-outline text-2xl">2150 💸</span>
+                        </li>
+                        <li class="flex justify-between items-center text-xl p-3 bg-gray-900/50 rounded-lg">
+                            <span class="font-semibold text-white">8100 UC</span>
+                            <span class="price-text-outline text-2xl">4300 💸</span>
+                        </li>
+                    </ul>
+                    <p class="text-sm text-neutral-500 mt-6 text-center">
+                        ملاحظة: تختلف الأسعار وتعتمد على الكمية.
+                    </p>
+                </section>
+            </div>
+            
+            <footer class="mt-10 pt-4 border-t border-fuchsia-700/50 text-center text-neutral-400 text-sm">
+                <p>بسم الله الرحمن الرحيم 🤍</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        const splash = document.getElementById('intro-splash');
+        const mainContent = document.getElementById('main-content');
+        const introH1 = document.getElementById('intro-h1');
+        const canvas = document.getElementById('galaxy-canvas');
+        const ctx = canvas.getContext('2d');
+        let animationFrameId;
+
+        // --- 2. Galaxy Canvas Setup ---
+        let stars = [];
+        const STAR_COUNT = 300;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            // Regenerate stars on resize
+            stars = Array.from({ length: STAR_COUNT }).map(() => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 1.5 + 0.5,
+                speed: Math.random() * 0.3 + 0.1,
+                // Using a white/cyan/fuchsia blend for stars
+                color: `rgba(${Math.random() > 0.6 ? '255, 255, 255' : '34, 211, 238'}, ${Math.random() * 0.5 + 0.5})` 
+            }));
+        }
+
+        function drawGalaxy() {
+            // Clear screen with a slight fade
+            ctx.fillStyle = "rgba(3, 7, 18, 0.1)"; // Deep blue/black fade
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw stars
+            stars.forEach(star => {
+                ctx.fillStyle = star.color;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Move star (slowly moves down, simulating parallax or gentle flow)
+                star.y += star.speed; 
+                if (star.y > canvas.height) {
+                    star.y = 0;
+                    star.x = Math.random() * canvas.width;
+                }
+            });
+
+            animationFrameId = requestAnimationFrame(drawGalaxy);
+        }
+
+        // --- 3. Page Initialization and Intro Logic ---
+        function initializePage() {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            drawGalaxy(); // Start background animation
+
+            // --- Intro Sequence ---
+            // 2. Hide splash almost immediately (0ms delay)
+            setTimeout(() => {
+                splash.style.opacity = '0';
+                
+                // 3. Show main content after fade out (1 second transition)
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    mainContent.style.opacity = '1';
+                }, 1000); 
+
+            }, 0); // تم تعديل التأخير ليصبح 0 ملي ثانية (فوري)
+        }
+
+        // Start everything when the window loads
+        window.onload = initializePage;
+    </script>
+</body>
+</html>
